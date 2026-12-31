@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sagheer Ahmad, AI student</title>
+<meta name="claude:search" content="Portfolio of Sagheer Ahmad, a first-semester BS AI student, with Home, About, Projects and Contact pages. It includes a working calculator and a demo ATM login, with their Python code, on a dark navy code-window design.">
+<style>
+:root{color-scheme:dark;--bg:#07152B;--panel:#0C2040;--text:#fff;--sub:#D0E2FF;--line:#1A466B;--cyan:#00D2FF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--sub);font:1rem/1.7 system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap{max-width:56rem;margin:auto;padding:1rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+nav a,button,.btn{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.45rem 1rem;text-decoration:none;cursor:pointer}
+nav a[aria-current],button:hover,.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.page{display:none;animation:in .5s}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:1.25rem 0;overflow:hidden}
+.win>h2{margin:0;padding:.5rem 1rem;border-bottom:1px solid var(--line);font:600 .9rem ui-monospace,monospace;color:var(--cyan)}
+.win>div{padding:1.25rem}
+#home{text-align:center;padding:14vh 0}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.15;color:var(--text);margin:.5rem 0 1.5rem}
+h1 span,h3{color:var(--cyan)}
+h3{margin:0;font-size:1.05rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+.two .win{margin:0}
+.tag{display:inline-block;border:1px solid var(--cyan);border-radius:99px;padding:.2rem .9rem;margin:.25rem;color:var(--text)}
+input,select{font:inherit;width:100%;margin:.3rem 0;padding:.5rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+output{display:block;min-height:1.7em;margin-top:.75rem;color:var(--cyan);font-weight:600}
+pre{overflow:auto;background:var(--bg);padding:1rem;border-radius:8px;font-size:.8rem}
+a{color:var(--cyan)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<div class="wrap">
+<nav><a href="#home">Home</a><a href="#about">About Me</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+
+<main>
+<section class="page" id="home">
+<p>Welcome to my portfolio</p>
+<h1>Hi, I’m <span>Sagheer Ahmad</span></h1>
+<a class="btn" href="#about">About me</a> <a class="btn" href="#projects">My projects</a>
+</section>
+
+<section class="page" id="about">
+<div class="win"><h2>about_me</h2><div>My name is Sagheer Ahmad and I am a first-semester student of BS Artificial Intelligence.</div></div>
+<div class="win"><h2>education</h2><div>
+<h3>BS Artificial Intelligence, 1st semester</h3><p>The Islamia University of Bahawalpur, Rahim Yar Khan Campus</p>
+<h3>Intermediate, 2023 to 2025</h3><p>PGC Sadiqabad</p>
+<h3>Matric, 2021 to 2023</h3><p>Higher Secondary School Jamal Din Wali</p></div></div>
+<div class="win"><h2>skills</h2><div><span class="tag">C (basics)</span><span class="tag">HTML (basics)</span><span class="tag">CSS (basics)</span><span class="tag">Python (learning)</span></div></div>
+<div class="win"><h2>hobbies</h2><div><span class="tag">⚽ Football</span><span class="tag">💻 Coding</span></div></div>
+</section>
+
+<section class="page" id="projects">
+<p>Try the demos here. They run in JavaScript in your browser; the Python versions are shown below each one.</p>
+<div class="two">
+<div class="win"><h2>calculator</h2><div>
+<input id="a" type="number" placeholder="First number" aria-label="First number">
+<select id="op" aria-label="Operator"><option>+</option><option>-</option><option>*</option><option>/</option></select>
+<input id="b" type="number" placeholder="Second number" aria-label="Second number">
+<button onclick="calc()">Calculate</button><output id="res"></output>
+<details><summary>Python code</summary><pre>def calculate(a, op, b):
+    if op == &quot;+&quot;:
+        return a + b
+    if op == &quot;-&quot;:
+        return a - b
+    if op == &quot;*&quot;:
+        return a * b
+    if op == &quot;/&quot;:
+        return &quot;Cannot divide by zero&quot; if b == 0 else a / b
+    return &quot;Unknown operator&quot;
+
+
+try:
+    a = float(input(&quot;First number: &quot;))
+    op = input(&quot;Operator (+ - * /): &quot;).strip()
+    b = float(input(&quot;Second number: &quot;))
+    print(&quot;Result:&quot;, calculate(a, op, b))
+except ValueError:
+    print(&quot;Please enter numbers only.&quot;)
+</pre></details></div></div>
+<div class="win"><h2>atm_login (demo)</h2><div>
+<p>Practice project, not a real bank. Demo PIN: 1234</p>
+<div id="login"><input id="pin" type="password" maxlength="4" autocomplete="off" placeholder="Demo PIN" aria-label="Demo PIN"><button onclick="login()">Log in</button></div>
+<div id="atm" hidden><input id="amt" type="number" placeholder="Amount" aria-label="Amount"><button onclick="move(1)">Deposit</button> <button onclick="move(-1)">Withdraw</button> <button onclick="logout()">Log out</button></div>
+<output id="msg"></output>
+<details><summary>Python code</summary><pre>DEMO_PIN = &quot;1234&quot;  # practice only, never use a real PIN
+balance = 5000
+
+for attempt in range(3):
+    if input(&quot;Enter PIN: &quot;) == DEMO_PIN:
+        break
+    print(&quot;Wrong PIN. Tries left:&quot;, 2 - attempt)
+else:
+    raise SystemExit(&quot;Card blocked.&quot;)
+
+while True:
+    choice = input(&quot;\n1 Balance  2 Deposit  3 Withdraw  4 Exit: &quot;)
+    if choice == &quot;1&quot;:
+        print(&quot;Balance: Rs&quot;, balance)
+    elif choice in (&quot;2&quot;, &quot;3&quot;):
+        text = input(&quot;Amount: &quot;)
+        if not text.isdecimal() or int(text) == 0:
+            print(&quot;Enter a whole amount above 0.&quot;)
+            continue
+        amount = int(text)
+        if choice == &quot;2&quot;:
+            balance += amount
+        elif amount &gt; balance:
+            print(&quot;Not enough balance.&quot;)
+            continue
+        else:
+            balance -= amount
+        print(&quot;Done. Balance: Rs&quot;, balance)
+    elif choice == &quot;4&quot;:
+        break
+</pre></details></div></div>
+</div>
+</section>
+
+<section class="page" id="contact">
+<div class="win"><h2>contact_me</h2><div>
+<p><a href="https://wa.me/923258374044" target="_blank" rel="noopener">WhatsApp: +92 325 8374044</a></p>
+<p><a href="mailto:sagheerrais998@gmail.com">Email: sagheerrais998@gmail.com</a></p>
+<p><a href="https://github.com/sagheerrais998-lab" target="_blank" rel="noopener">GitHub: sagheerrais998-lab</a></p>
+<p><a href="https://www.linkedin.com/in/rais-sagheer-ai-developer" target="_blank" rel="noopener">LinkedIn: rais-sagheer-ai-developer</a></p>
+</div></div>
+</section>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function show(){const id=['home','about','projects','contact'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id===id));
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+function calc(){const a=$('a').value,b=$('b').value,o=$('op').value;
+if(a===''||b==='')return $('res').value='Enter both numbers';
+if(o==='/'&&+b===0)return $('res').value='Cannot divide by zero';
+$('res').value='Result: '+{'+':+a+ +b,'-':a-b,'*':a*b,'/':a/b}[o]}
+let tries=3,bal=5000;
+function login(){if(!tries)return;
+if($('pin').value==='1234'){tries=3;$('login').hidden=true;$('atm').hidden=false;$('msg').value='Balance: Rs '+bal}
+else{tries--;$('msg').value=tries?'Wrong PIN. Tries left: '+tries:'Card blocked. Reload the page to try again.'}
+$('pin').value=''}
+function move(s){const n=+$('amt').value;
+if(!Number.isInteger(n)||n<=0)return $('msg').value='Enter a whole amount above 0';
+if(s<0&&n>bal)return $('msg').value='Not enough balance';
+bal+=s*n;$('amt').value='';$('msg').value='Balance: Rs '+bal}
+function logout(){$('atm').hidden=true;$('login').hidden=false;$('msg').value='Logged out'}
+const c=document.querySelector('canvas'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let p=[];
+function size(){c.width=innerWidth;c.height=innerHeight;p=Array.from({length:Math.min(70,innerWidth*innerHeight/15000|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,u:Math.random()-.5,v:Math.random()-.5}));if(still)draw()}
+function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle=x.strokeStyle='#00D2FF';
+p.forEach((a,i)=>{if(!still){a.x=(a.x+a.u*.4+c.width)%c.width;a.y=(a.y+a.v*.4+c.height)%c.height}
+x.globalAlpha=.5;x.fillRect(a.x,a.y,2,2);p.slice(i+1).forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){x.globalAlpha=(1-d/120)*.35;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}})});
+if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',size);size();if(!still)draw();
+</script>
+</body>
+</html>
