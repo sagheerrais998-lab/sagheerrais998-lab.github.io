@@ -1,166 +1,949 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sagheer Ahmad, AI student</title>
-<meta name="claude:search" content="Portfolio of Sagheer Ahmad, a first-semester BS AI student, with Home, About, Projects and Contact pages. It includes a working calculator and a demo ATM login, with their Python code, on a dark navy code-window design.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagheer Ahmad — BSAI Student & Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07152B;--panel:#0C2040;--text:#fff;--sub:#D0E2FF;--line:#1A466B;--cyan:#00D2FF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--sub);font:1rem/1.7 system-ui,sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.wrap{max-width:56rem;margin:auto;padding:1rem}
-nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
-nav a,button,.btn{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.45rem 1rem;text-decoration:none;cursor:pointer}
-nav a[aria-current],button:hover,.btn:hover{border-color:var(--cyan);color:var(--cyan)}
-.page{display:none;animation:in .5s}.page.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(16px)}}
-@media(prefers-reduced-motion:reduce){.page{animation:none}}
-.win{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:1.25rem 0;overflow:hidden}
-.win>h2{margin:0;padding:.5rem 1rem;border-bottom:1px solid var(--line);font:600 .9rem ui-monospace,monospace;color:var(--cyan)}
-.win>div{padding:1.25rem}
-#home{text-align:center;padding:14vh 0}
-h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.15;color:var(--text);margin:.5rem 0 1.5rem}
-h1 span,h3{color:var(--cyan)}
-h3{margin:0;font-size:1.05rem}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
-.two .win{margin:0}
-.tag{display:inline-block;border:1px solid var(--cyan);border-radius:99px;padding:.2rem .9rem;margin:.25rem;color:var(--text)}
-input,select{font:inherit;width:100%;margin:.3rem 0;padding:.5rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
-output{display:block;min-height:1.7em;margin-top:.75rem;color:var(--cyan);font-weight:600}
-pre{overflow:auto;background:var(--bg);padding:1rem;border-radius:8px;font-size:.8rem}
-a{color:var(--cyan)}
-[hidden]{display:none}
+/* ============ VARIABLES ============ */
+:root{
+  --bg:#07070c;
+  --text:#e8e8f0;
+  --muted:#8b8ba7;
+  --violet:#7c5cff;
+  --cyan:#22d3ee;
+  --pink:#ff5fa2;
+  --lime:#a3e635;
+  --card:rgba(255,255,255,.035);
+  --border:rgba(255,255,255,.09);
+}
+
+/* ============ RESET ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--violet);color:#fff}
+
+/* ============ BACKGROUND FX ============ */
+.aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.42;will-change:transform}
+.b1{width:540px;height:540px;background:#7c5cff;top:-180px;left:-140px;animation:d1 22s ease-in-out infinite}
+.b2{width:480px;height:480px;background:#22d3ee;top:18%;right:-160px;animation:d2 26s ease-in-out infinite}
+.b3{width:440px;height:440px;background:#ff5fa2;bottom:-160px;left:22%;animation:d3 30s ease-in-out infinite}
+@keyframes d1{50%{transform:translate(130px,90px) scale(1.18)}}
+@keyframes d2{50%{transform:translate(-110px,130px) scale(1.12)}}
+@keyframes d3{50%{transform:translate(90px,-110px) scale(1.22)}}
+
+.grain{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ LAYOUT ============ */
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:96px 0;position:relative}
+
+/* ============ NAV ============ */
+.nav{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:14px 24px;
+  backdrop-filter:blur(16px);
+  background:rgba(7,7,12,.62);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;font-size:20px;letter-spacing:-.5px;
+}
+.logo span{color:var(--cyan)}
+.links{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
+.links a{position:relative;transition:color .25s}
+.links a::after{
+  content:'';position:absolute;left:0;bottom:-5px;height:2px;width:0;
+  background:linear-gradient(90deg,var(--violet),var(--cyan));
+  transition:width .3s;
+}
+.links a:hover{color:var(--text)}
+.links a:hover::after{width:100%}
+
+.btn-wa{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#04140a;
+  box-shadow:0 8px 26px -10px #25d366;
+  transition:transform .25s, box-shadow .25s;
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 34px -10px #25d366}
+
+/* ============ HERO ============ */
+.hero{min-height:88vh;display:flex;align-items:center;padding:80px 0}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 16px;border-radius:999px;
+  font-size:13px;font-family:'JetBrains Mono',monospace;
+  color:var(--lime);
+  background:rgba(163,230,53,.08);
+  border:1px solid rgba(163,230,53,.25);
+  margin-bottom:26px;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;background:var(--lime);
+  box-shadow:0 0 10px var(--lime);
+  animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+
+.hero h1{
+  font-size:clamp(2.4rem,6.5vw,4.4rem);
+  line-height:1.05;
+  letter-spacing:-2px;
+  font-weight:700;
+  margin-bottom:20px;
+}
+.grad{
+  background:linear-gradient(100deg,#7c5cff,#22d3ee 45%,#ff5fa2);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.role{
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(.95rem,2.4vw,1.15rem);
+  color:var(--cyan);
+  margin-bottom:18px;
+  min-height:1.6em;
+}
+.role .caret{
+  display:inline-block;width:9px;height:1.05em;
+  background:var(--cyan);vertical-align:-3px;margin-left:3px;
+  animation:blink 1s steps(2) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+.hero p.lead{color:var(--muted);font-size:1.06rem;max-width:560px;margin-bottom:34px}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 26px;border-radius:12px;
+  font-weight:600;font-size:15px;
+  transition:transform .25s, box-shadow .25s, background .25s;
+  border:1px solid transparent;
+  cursor:pointer;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--violet),#4f46e5);
+  color:#fff;
+  box-shadow:0 14px 40px -16px var(--violet);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 50px -16px var(--violet)}
+.btn-ghost{
+  background:var(--card);
+  border-color:var(--border);
+  color:var(--text);
+}
+.btn-ghost:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.07)}
+
+/* ============ SECTION HEADERS ============ */
+.sec-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:12px;
+}
+.sec-title{
+  font-size:clamp(1.7rem,4vw,2.5rem);
+  letter-spacing:-1px;font-weight:700;margin-bottom:16px;
+}
+.sec-sub{color:var(--muted);max-width:600px;margin-bottom:48px}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:16px}
+.about-text strong{color:var(--text);font-weight:600}
+
+.info-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:26px;
+  backdrop-filter:blur(10px);
+}
+.info-row{
+  display:flex;justify-content:space-between;gap:14px;
+  padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.08);
+  font-size:14.5px;
+}
+.info-row:last-child{border-bottom:none}
+.info-row span:first-child{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:13px}
+.info-row span:last-child{font-weight:500;text-align:right;word-break:break-word}
+
+/* ============ SKILLS ============ */
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{
+  padding:10px 20px;border-radius:999px;
+  font-size:14px;font-weight:500;
+  background:var(--card);
+  border:1px solid var(--border);
+  transition:.3s;
+  cursor:default;
+}
+.chip:hover{
+  border-color:rgba(124,92,255,.6);
+  background:rgba(124,92,255,.1);
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px -14px var(--violet);
+}
+
+/* ============ PROJECTS ============ */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:26px;
+  backdrop-filter:blur(10px);
+  transition:border-color .35s, box-shadow .35s, transform .35s;
+}
+.card:hover{
+  border-color:rgba(124,92,255,.45);
+  box-shadow:0 26px 70px -30px var(--violet);
+  transform:translateY(-4px);
+}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.card-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.18));
+  border:1px solid var(--border);
+}
+.card h3{font-size:1.2rem;font-weight:600;letter-spacing:-.4px}
+.card .desc{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+
+/* ============ CALCULATOR ============ */
+.calc{
+  background:#0a0a13;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:16px;
+}
+.calc-display{
+  background:#05050a;
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;
+  padding:16px 18px;
+  text-align:right;
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--cyan);
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  margin-bottom:14px;
+  min-height:64px;
+  display:flex;align-items:center;justify-content:flex-end;
+  text-shadow:0 0 18px rgba(34,211,238,.5);
+}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.calc-btn{
+  padding:15px 0;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:1rem;font-weight:700;
+  cursor:pointer;
+  transition:.16s;
+  user-select:none;
+}
+.calc-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.calc-btn:active{transform:scale(.95)}
+.calc-btn.op{color:var(--cyan);background:rgba(34,211,238,.09);border-color:rgba(34,211,238,.2)}
+.calc-btn.fn{color:var(--pink);background:rgba(255,95,162,.09);border-color:rgba(255,95,162,.2)}
+.calc-btn.eq{
+  background:linear-gradient(135deg,var(--violet),#4f46e5);
+  color:#fff;border-color:transparent;
+  box-shadow:0 10px 26px -12px var(--violet);
+}
+.calc-btn.span2{grid-column:span 2}
+
+/* ============ SNAKE GAME ============ */
+.game-wrap{position:relative}
+canvas#snake{
+  width:100%;max-width:400px;aspect-ratio:1/1;
+  display:block;margin:0 auto;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:#0b0b14;
+  box-shadow:0 0 50px -20px var(--cyan);
+  touch-action:none;
+}
+.game-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:14px;flex-wrap:wrap;
+}
+.score-box{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;color:var(--muted);
+}
+.score-box b{color:var(--lime);font-size:16px}
+.game-btn{
+  padding:9px 20px;border-radius:10px;
+  border:1px solid rgba(34,211,238,.3);
+  background:rgba(34,211,238,.1);
+  color:var(--cyan);
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;font-weight:700;
+  cursor:pointer;transition:.2s;
+}
+.game-btn:hover{background:rgba(34,211,238,.2);transform:translateY(-2px)}
+
+.dpad{
+  display:grid;grid-template-columns:repeat(3,54px);
+  grid-template-rows:repeat(2,54px);
+  gap:8px;justify-content:center;margin-top:16px;
+}
+.dpad button{
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  font-size:18px;cursor:pointer;
+  transition:.15s;
+  user-select:none;
+}
+.dpad button:active{background:rgba(124,92,255,.25);transform:scale(.94)}
+.dpad .up{grid-column:2;grid-row:1}
+.dpad .left{grid-column:1;grid-row:2}
+.dpad .down{grid-column:2;grid-row:2}
+.dpad .right{grid-column:3;grid-row:2}
+.hint{
+  text-align:center;font-size:12.5px;color:var(--muted);
+  font-family:'JetBrains Mono',monospace;margin-top:12px;
+}
+
+/* ============ CONTACT ============ */
+.contact-card{
+  background:linear-gradient(140deg,rgba(124,92,255,.12),rgba(34,211,238,.07));
+  border:1px solid var(--border);
+  border-radius:26px;
+  padding:52px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.contact-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(124,92,255,.28),transparent 65%);
+  pointer-events:none;
+}
+.contact-card h2{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-1px;margin-bottom:12px;position:relative}
+.contact-card p{color:var(--muted);margin-bottom:32px;position:relative}
+.contact-links{
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center;position:relative;
+}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid var(--border);
+  padding:32px 24px;text-align:center;
+  color:var(--muted);font-size:13.5px;
+  font-family:'JetBrains Mono',monospace;
+}
+footer b{color:var(--cyan)}
+
+/* ============ REVEAL ANIMATION ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:28px}
+  .projects-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .links{display:none}
+  section{padding:70px 0}
+  .contact-card{padding:38px 22px}
+  .hero{min-height:auto;padding:60px 0}
+}
 </style>
 </head>
 <body>
-<canvas aria-hidden="true"></canvas>
-<div class="wrap">
-<nav><a href="#home">Home</a><a href="#about">About Me</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 
-<main>
-<section class="page" id="home">
-<p>Welcome to my portfolio</p>
-<h1>Hi, I’m <span>Sagheer Ahmad</span></h1>
-<a class="btn" href="#about">About me</a> <a class="btn" href="#projects">My projects</a>
-</section>
-
-<section class="page" id="about">
-<div class="win"><h2>about_me</h2><div>My name is Sagheer Ahmad and I am a first-semester student of BS Artificial Intelligence.</div></div>
-<div class="win"><h2>education</h2><div>
-<h3>BS Artificial Intelligence, 1st semester</h3><p>The Islamia University of Bahawalpur, Rahim Yar Khan Campus</p>
-<h3>Intermediate, 2023 to 2025</h3><p>PGC Sadiqabad</p>
-<h3>Matric, 2021 to 2023</h3><p>Higher Secondary School Jamal Din Wali</p></div></div>
-<div class="win"><h2>skills</h2><div><span class="tag">C (basics)</span><span class="tag">HTML (basics)</span><span class="tag">CSS (basics)</span><span class="tag">Python (learning)</span></div></div>
-<div class="win"><h2>hobbies</h2><div><span class="tag">⚽ Football</span><span class="tag">💻 Coding</span></div></div>
-</section>
-
-<section class="page" id="projects">
-<p>Try the demos here. They run in JavaScript in your browser; the Python versions are shown below each one.</p>
-<div class="two">
-<div class="win"><h2>calculator</h2><div>
-<input id="a" type="number" placeholder="First number" aria-label="First number">
-<select id="op" aria-label="Operator"><option>+</option><option>-</option><option>*</option><option>/</option></select>
-<input id="b" type="number" placeholder="Second number" aria-label="Second number">
-<button onclick="calc()">Calculate</button><output id="res"></output>
-<details><summary>Python code</summary><pre>def calculate(a, op, b):
-    if op == &quot;+&quot;:
-        return a + b
-    if op == &quot;-&quot;:
-        return a - b
-    if op == &quot;*&quot;:
-        return a * b
-    if op == &quot;/&quot;:
-        return &quot;Cannot divide by zero&quot; if b == 0 else a / b
-    return &quot;Unknown operator&quot;
-
-
-try:
-    a = float(input(&quot;First number: &quot;))
-    op = input(&quot;Operator (+ - * /): &quot;).strip()
-    b = float(input(&quot;Second number: &quot;))
-    print(&quot;Result:&quot;, calculate(a, op, b))
-except ValueError:
-    print(&quot;Please enter numbers only.&quot;)
-</pre></details></div></div>
-<div class="win"><h2>atm_login (demo)</h2><div>
-<p>Practice project, not a real bank. Demo PIN: 1234</p>
-<div id="login"><input id="pin" type="password" maxlength="4" autocomplete="off" placeholder="Demo PIN" aria-label="Demo PIN"><button onclick="login()">Log in</button></div>
-<div id="atm" hidden><input id="amt" type="number" placeholder="Amount" aria-label="Amount"><button onclick="move(1)">Deposit</button> <button onclick="move(-1)">Withdraw</button> <button onclick="logout()">Log out</button></div>
-<output id="msg"></output>
-<details><summary>Python code</summary><pre>DEMO_PIN = &quot;1234&quot;  # practice only, never use a real PIN
-balance = 5000
-
-for attempt in range(3):
-    if input(&quot;Enter PIN: &quot;) == DEMO_PIN:
-        break
-    print(&quot;Wrong PIN. Tries left:&quot;, 2 - attempt)
-else:
-    raise SystemExit(&quot;Card blocked.&quot;)
-
-while True:
-    choice = input(&quot;\n1 Balance  2 Deposit  3 Withdraw  4 Exit: &quot;)
-    if choice == &quot;1&quot;:
-        print(&quot;Balance: Rs&quot;, balance)
-    elif choice in (&quot;2&quot;, &quot;3&quot;):
-        text = input(&quot;Amount: &quot;)
-        if not text.isdecimal() or int(text) == 0:
-            print(&quot;Enter a whole amount above 0.&quot;)
-            continue
-        amount = int(text)
-        if choice == &quot;2&quot;:
-            balance += amount
-        elif amount &gt; balance:
-            print(&quot;Not enough balance.&quot;)
-            continue
-        else:
-            balance -= amount
-        print(&quot;Done. Balance: Rs&quot;, balance)
-    elif choice == &quot;4&quot;:
-        break
-</pre></details></div></div>
+<!-- Background -->
+<div class="aurora">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
 </div>
+<div class="grain"></div>
+
+<!-- ============ NAV ============ --><
+header class="nav">
+  <a href="#home" class="logo">SA<span>.</span></a>
+  <nav class="links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn-wa" href="https://wa.me/923258374044" target="_blank" rel="noopener">
+    💬 WhatsApp
+  </a></
+header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> Available for collaboration</div>
+    <h1>Hi, I'm <span class="grad">Sagheer Ahmad</span></h1>
+    <div class="role"><span id="typed"></span><span class="caret"></span></div>
+    <p class="lead">
+      BSAI student who loves turning ideas into working code. I build small,
+      clean projects to sharpen my skills — from calculators to games.
+    </p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">🚀 View My Projects</a>
+      <a href="#contact" class="btn btn-ghost">✉️ Get in Touch</a>
+    </div>
+  </div>
 </section>
 
-<section class="page" id="contact">
-<div class="win"><h2>contact_me</h2><div>
-<p><a href="https://wa.me/923258374044" target="_blank" rel="noopener">WhatsApp: +92 325 8374044</a></p>
-<p><a href="mailto:sagheerrais998@gmail.com">Email: sagheerrais998@gmail.com</a></p>
-<p><a href="https://github.com/sagheerrais998-lab" target="_blank" rel="noopener">GitHub: sagheerrais998-lab</a></p>
-<p><a href="https://www.linkedin.com/in/rais-sagheer-ai-developer" target="_blank" rel="noopener">LinkedIn: rais-sagheer-ai-developer</a></p>
-</div></div>
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">01 — About</div>
+      <h2 class="sec-title">A little about me</h2>
+    </div>
+
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>
+          I'm <strong>Sagheer Ahmad</strong>, a student of
+          <strong>BSAI (Bachelor of Science in Artificial Intelligence)</strong>.
+          I'm passionate about technology and I enjoy learning by building
+          real, working things instead of just reading theory.
+        </p>
+        <p>
+          Right now I'm strengthening my fundamentals in programming and web
+          development. Every project I make teaches me something new — whether
+          it's handling logic, fixing bugs, or designing a clean interface.
+        </p>
+        <p>
+          My goal is to keep growing as a developer and eventually work on
+          meaningful AI-powered projects. If you'd like to collaborate or just
+          say hi, my inbox is always open.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-row"><span>NAME</span><span>Sagheer Ahmad</span></div>
+        <div class="info-row"><span>FIELD</span><span>BSAI Student</span></div>
+        <div class="info-row"><span>WHATSAPP</span><span>0325 8374044</span></div>
+        <div class="info-row"><span>EMAIL</span><span>sagheerrais998@gmail.com</span></div>
+        <div class="info-row"><span>STATUS</span><span style="color:var(--lime)">Open to work</span></div>
+      </div>
+    </div>
+  </div>
 </section>
-</main>
-</div>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">02 — Skills</div>
+      <h2 class="sec-title">What I work with</h2>
+      <p class="sec-sub">Tools and languages I'm currently learning and using.</p>
+    </div>
+    <div class="chips reveal">
+      <div class="chip">HTML5</div>
+      <div class="chip">CSS3</div>
+      <div class="chip">JavaScript</div>
+      <div class="chip">Python</div>
+      <div class="chip">C++</div>
+      <div class="chip">Problem Solving</div>
+      <div class="chip">Logic Building</div>
+      <div class="chip">AI Fundamentals</div>
+      <div class="chip">Git &amp; GitHub</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">03 — Projects</div>
+      <h2 class="sec-title">Things I've built</h2>
+      <p class="sec-sub">Both projects below are live — try them right here on the page.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- ---- CALCULATOR ---- -->
+      <div class="card reveal">
+        <div class="card-head">
+          <div class="card-icon">🧮</div>
+          <h3>Simple Calculator</h3>
+        </div>
+        <p class="desc">A clean calculator that handles addition, subtraction, multiplication, division and percentages.</p>
+
+        <div class="calc">
+          <div class="calc-display" id="calcDisplay">0</div>
+          <div class="calc-grid">
+            <button class="calc-btn fn" data-val="AC">AC</button>
+            <button class="calc-btn fn" data-val="DEL">⌫</button>
+            <button class="calc-btn op" data-val="%">%</button>
+            <button class="calc-btn op" data-val="÷">÷</button>
+
+            <button class="calc-btn" data-val="7">7</button>
+            <button class="calc-btn" data-val="8">8</button>
+            <button class="calc-btn" data-val="9">9</button>
+            <button class="calc-btn op" data-val="×">×</button>
+
+            <button class="calc-btn" data-val="4">4</button>
+            <button class="calc-btn" data-val="5">5</button>
+            <button class="calc-btn" data-val="6">6</button>
+            <button class="calc-btn op" data-val="-">−</button>
+
+            <button class="calc-btn" data-val="1">1</button>
+            <button class="calc-btn" data-val="2">2</button>
+            <button class="calc-btn" data-val="3">3</button>
+            <button class="calc-btn op" data-val="+">+</button>
+
+            <button class="calc-btn span2" data-val="0">0</button>
+            <button class="calc-btn" data-val=".">.</button>
+            <button class="calc-btn eq" data-val="=">=</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- SNAKE GAME ---- -->
+      <div class="card reveal">
+        <div class="card-head">
+          <div class="card-icon">🐍</div>
+          <h3>Snake Game</h3>
+        </div>
+        <p class="desc">The classic snake game — eat the pink dots, grow longer, and don't hit the walls or yourself.</p>
+
+        <div class="game-bar">
+          <div class="score-box">SCORE <b id="snakeScore">0</b> &nbsp;·&nbsp; BEST <b id="snakeBest">0</b></div>
+          <button class="game-btn" id="snakeStart">▶ Start</button>
+        </div>
+
+        <div class="game-wrap">
+          <canvas id="snake" width="400" height="400"></canvas>
+        </div>
+
+        <div class="dpad">
+          <button class="up"    data-dir="up">▲</button>
+          <button class="left"  data-dir="left">◀</button>
+          <button class="down"  data-dir="down">▼</button>
+          <button class="right" data-dir="right">▶</button>
+        </div>
+
+        <p class="hint">Use arrow keys / WASD · Space to pause</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <h2>Let's build something together</h2>
+      <p>Got an idea, a question, or just want to connect? Reach out anytime.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="https://wa.me/923258374044" target="_blank" rel="noopener">
+          💬 WhatsApp: 0325 8374044
+        </a>
+        <a class="btn btn-ghost" href="mailto:sagheerrais998@gmail.com">
+          ✉️ sagheerrais998@gmail.com
+        </a>
+      </div>
+    </div>
+  </div></
+section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  Designed &amp; built by <b>Sagheer Ahmad</b> · BSAI Student · © <span id="year"></span></
+footer>
+
 <script>
-const $=id=>document.getElementById(id);
-function show(){const id=['home','about','projects','contact'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
-document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id===id));
-document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
-addEventListener('hashchange',show);show();
-function calc(){const a=$('a').value,b=$('b').value,o=$('op').value;
-if(a===''||b==='')return $('res').value='Enter both numbers';
-if(o==='/'&&+b===0)return $('res').value='Cannot divide by zero';
-$('res').value='Result: '+{'+':+a+ +b,'-':a-b,'*':a*b,'/':a/b}[o]}
-let tries=3,bal=5000;
-function login(){if(!tries)return;
-if($('pin').value==='1234'){tries=3;$('login').hidden=true;$('atm').hidden=false;$('msg').value='Balance: Rs '+bal}
-else{tries--;$('msg').value=tries?'Wrong PIN. Tries left: '+tries:'Card blocked. Reload the page to try again.'}
-$('pin').value=''}
-function move(s){const n=+$('amt').value;
-if(!Number.isInteger(n)||n<=0)return $('msg').value='Enter a whole amount above 0';
-if(s<0&&n>bal)return $('msg').value='Not enough balance';
-bal+=s*n;$('amt').value='';$('msg').value='Balance: Rs '+bal}
-function logout(){$('atm').hidden=true;$('login').hidden=false;$('msg').value='Logged out'}
-const c=document.querySelector('canvas'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let p=[];
-function size(){c.width=innerWidth;c.height=innerHeight;p=Array.from({length:Math.min(70,innerWidth*innerHeight/15000|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,u:Math.random()-.5,v:Math.random()-.5}));if(still)draw()}
-function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle=x.strokeStyle='#00D2FF';
-p.forEach((a,i)=>{if(!still){a.x=(a.x+a.u*.4+c.width)%c.width;a.y=(a.y+a.v*.4+c.height)%c.height}
-x.globalAlpha=.5;x.fillRect(a.x,a.y,2,2);p.slice(i+1).forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){x.globalAlpha=(1-d/120)*.35;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}})});
-if(!still)requestAnimationFrame(draw)}
-addEventListener('resize',size);size();if(!still)draw();
+/* ==========================================================
+   1. TYPING EFFECT
+   ========================================================== */
+const roles = [
+  'BSAI Student',
+  'Web Developer',
+  'Python Learner',
+  'Problem Solver'
+];
+const typedEl = document.getElementById('typed');
+let rIndex = 0, cIndex = 0, deleting = false;
+
+function typeLoop(){
+  const current = roles[rIndex];
+
+  if(!deleting){
+    typedEl.textContent = current.slice(0, ++cIndex);
+    if(cIndex === current.length){
+      deleting = true;
+      return setTimeout(typeLoop, 1600);
+    }
+  } else {
+    typedEl.textContent = current.slice(0, --cIndex);
+    if(cIndex === 0){
+      deleting = false;
+      rIndex = (rIndex + 1) % roles.length;
+    }
+  }
+  setTimeout(typeLoop, deleting ? 45 : 90);
+}
+typeLoop();
+
+/* ==========================================================
+   2. SCROLL REVEAL
+   ========================================================== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ==========================================================
+   3. CALCULATOR
+   ========================================================== */
+const calcDisplay = document.getElementById('calcDisplay');
+let expression = '';
+
+function renderCalc(){
+  calcDisplay.textContent = expression === '' ? '0' : expression;
+}
+
+document.querySelectorAll('.calc-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = btn.dataset.val;
+
+    if(val === 'AC'){
+      expression = '';
+    }
+    else if(val === 'DEL'){
+      expression = expression.slice(0, -1);
+    }
+    else if(val === '='){
+      try{
+        // Convert display symbols to real math symbols
+        let safe = expression
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/%/g, '/100');
+
+        // Only allow numbers and operators (basic safety check)
+        if(!/^[0-9+\-*/().\s]+$/.test(safe)) throw new Error('invalid');
+
+        let result = Function('"use strict"; return (' + safe + ')')();
+
+        if(!isFinite(result)) throw new Error('infinity');
+
+        // Round to avoid floating point mess
+        result = Math.round(result * 1e10) / 1e10;
+        expression = String(result);
+      }
+      catch(err){
+        expression = 'Error';
+      }
+    }
+    else{
+      if(expression === 'Error') expression = '';
+      expression += val;
+    }
+
+    renderCalc();
+  });
+});
+
+/* ==========================================================
+   4. SNAKE GAME
+   ========================================================== */
+const canvas   = document.getElementById('snake');
+const ctx      = canvas.getContext('2d');
+const CELL     = 20;
+const COLS     = canvas.width  / CELL;   // 20
+const ROWS     = canvas.height / CELL;   // 20
+
+const scoreEl  = document.getElementById('snakeScore');
+const bestEl   = document.getElementById('snakeBest');
+const startBtn = document.getElementById('snakeStart');
+
+let snake, direction, nextDirection, food, score, best = 0;
+let running = false, paused = false, timerId = null, speed = 130;
+
+// Load best score
+try{
+  const saved = localStorage.getItem('sagheer_snake_best');
+  if(saved) best = parseInt(saved, 10) || 0;
+}catch(e){}
+bestEl.textContent = best;
+
+/* ---- Helper: rounded rectangle ---- */
+function roundRect(x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y,     x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x,     y + h, r);
+  ctx.arcTo(x,     y + h, x,     y,     r);
+  ctx.arcTo(x,     y,     x + w, y,     r);
+  ctx.closePath();
+}
+
+/* ---- Place food on a free cell ---- */
+function placeFood(){
+  let spot;
+  let tries = 0;
+  do{
+    spot = {
+      x: Math.floor(Math.random() * COLS),
+      y: Math.floor(Math.random() * ROWS)
+    };
+    tries++;
+  } while(snake.some(s => s.x === spot.x && s.y === spot.y) && tries < 500);
+  food = spot;
+}
+
+/* ---- Reset game state ---- */
+function resetGame(){
+  snake = [
+    { x: 10, y: 10 },
+    { x: 9,  y: 10 },
+    { x: 8,  y: 10 }
+  ];
+  direction     = { x: 1, y: 0 };
+  nextDirection = { x: 1, y: 0 };
+  score = 0;
+  speed = 130;
+  paused = false;
+  scoreEl.textContent = 0;
+  placeFood();
+  draw();
+}
+
+/* ---- Draw everything ---- */
+function draw(){
+  // Background
+  ctx.fillStyle = '#0b0b14';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+  ctx.lineWidth = 1;
+  for(let i = 0; i <= COLS; i++){
+    ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, canvas.height); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, i * CELL); ctx.lineTo(canvas.width, i * CELL); ctx.stroke();
+  }
+
+  // Food
+  const fx = food.x * CELL + CELL / 2;
+  const fy = food.y * CELL + CELL / 2;
+  ctx.shadowColor = '#ff5fa2';
+  ctx.shadowBlur  = 20;
+  ctx.fillStyle   = '#ff5fa2';
+  ctx.beginPath();
+  ctx.arc(fx, fy, CELL * 0.32, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Snake
+  snake.forEach((seg, i) => {
+    const t = snake.length > 1 ? i / (snake.length - 1) : 0;
+    // Gradient from cyan (head) to violet (tail)
+    const r = Math.round(34  + (124 - 34)  * t);
+    const g = Math.round(211 + (92  - 211) * t);
+    const b = Math.round(238 + (255 - 238) * t);
+
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    if(i === 0){
+      ctx.shadowColor = '#22d3ee';
+      ctx.shadowBlur  = 16;
+    }
+    roundRect(seg.x * CELL + 2, seg.y * CELL + 2, CELL - 4, CELL - 4, 6);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+}
+
+/* ---- One game step ---- */
+function step(){
+  direction = nextDirection;
+
+  const head = {
+    x: snake[0].x + direction.x,
+    y: snake[0].y + direction.y
+  };
+
+  // Wall collision
+  if(head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS){
+    return gameOver();
+  }
+  // Self collision
+  if(snake.some(s => s.x === head.x && s.y === head.y)){
+    return gameOver();
+  }
+
+  snake.unshift(head);
+
+  // Ate food?
+  if(head.x === food.x && head.y === food.y){
+    score++;
+    scoreEl.textContent = score;
+    placeFood();
+    // Speed up gradually
+    speed = Math.max(70, 130 - score * 3);
+  } else {
+    snake.pop();
+  }
+
+  draw();
+}
+
+/* ---- Game loop ---- */
+function loop(){
+  if(!running || paused) return;
+  step();
+  if(running) timerId = setTimeout(loop, speed);
+}
+
+/* ---- Start ---- */
+function startGame(){
+  if(running && !paused) return;
+  resetGame();
+  running = true;
+  startBtn.textContent = '⏸ Pause';
+  clearTimeout(timerId);
+  loop();
+}
+
+/* ---- Pause / Resume ---- */
+function togglePause(){
+  if(!running) return;
+  paused = !paused;
+  startBtn.textContent = paused ? '▶ Resume' : '⏸ Pause';
+  if(!paused) loop();
+}
+
+/* ---- Game over ---- */
+function gameOver(){
+  running = false;
+  clearTimeout(timerId);
+
+  if(score > best){
+    best = score;
+    bestEl.textContent = best;
+    try{ localStorage.setItem('sagheer_snake_best', best); }catch(e){}
+  }
+
+  // Overlay
+  ctx.fillStyle = 'rgba(7,7,12,0.82)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.textAlign = 'center';
+
+  ctx.fillStyle = '#ff5fa2';
+  ctx.font = 'bold 30px "Space Grotesk", sans-serif';
+  ctx.fillText('Game Over', canvas.width / 2, canvas.height / 2 - 14);
+
+  ctx.fillStyle = '#e8e8f0';
+  ctx.font = '17px "Space Grotesk", sans-serif';
+  ctx.fillText('Score: ' + score, canvas.width / 2, canvas.height / 2 + 22);
+
+  ctx.fillStyle = '#8b8ba7';
+  ctx.font = '13px "Space Grotesk", sans-serif';
+  ctx.fillText('Press Start to play again', canvas.width / 2, canvas.height / 2 + 54);
+
+  startBtn.textContent = '▶ Play Again';
+}
+
+/* ---- Direction setter (prevents instant reverse) ---- */
+function setDirection(nx, ny){
+  if(!running || paused) return;
+  // Can't reverse directly into yourself
+  if(nx === -direction.x && ny === -direction.y) return;
+  nextDirection = { x: nx, y: ny };
+}
+
+/* ---- Keyboard controls ---- */
+function gameInView(){
+  const r = canvas.getBoundingClientRect();
+  return r.top < window.innerHeight && r.bottom > 0;
+}
+
+document.addEventListener('keydown', (e) => {
+  const key = e.key.toLowerCase();
+
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(key)){
+    if(gameInView()) e.preventDefault();
+    else return;
+  }
+
+  if(key === 'arrowup'    || key === 'w') setDirection(0, -1);
+  if(key === 'arrowdown'  || key === 's') setDirection(0,  1);
+  if(key === 'arrowleft'  || key === 'a') setDirection(-1, 0);
+  if(key === 'arrowright' || key === 'd') setDirection( 1, 0);
+
+  if(key === ' '){
+    if(!running) startGame();
+    else togglePause();
+  }
+});
+
+/* ---- On-screen D-pad ---- */
+document.querySelectorAll('.dpad button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const d = btn.dataset.dir;
+    if(d === 'up')    setDirection(0, -1);
+    if(d === 'down')  setDirection(0,  1);
+    if(d === 'left')  setDirection(-1, 0);
+    if(d === 'right') setDirection( 1, 0);
+  });
+});
+
+/* ---- Start button ---- */
+startBtn.addEventListener('click', () => {
+  if(running) togglePause();
+  else startGame();
+});
+
+/* ---- Initial draw ---- */
+resetGame();
+
+/* ==========================================================
+   5. MISC
+   ========================================================== */
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-</body>
-</html>
+</body></
+html>
